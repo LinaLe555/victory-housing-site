@@ -131,19 +131,19 @@ def filtr():
 
 @app.route('/getbyfiltr/', methods=['POST'])
 def getfiltr():
-    name = request.form.get('name', '').strip()
-    description = request.form.get('description', '').strip()  # исправлено название поля
+    text = request.form.get('text', '').strip()
     employee = request.form.get('employe', '').strip()
     type_object = request.form.get('type', '').strip()
-    price = request.form.get('price', '').strip()
+    min_price = request.form.get('min_price', '').strip()
+    max_price = request.form.get('max_price', '').strip()
 
     # Преобразуем пустые строки в None для корректной работы фильтра
     objects = getbyfiltr(
-        name if name else None,
-        description if description else None,
+        text if text else None,
         int(employee) if employee and employee.isdigit() else None,
         int(type_object) if type_object and type_object.isdigit() else None,
-        float(price) if price else None
+        float(min_price) if min_price else None,
+        float(max_price) if max_price else None
     )
 
     return render_template('objectsbyfiltr.html', objects=objects)

@@ -105,25 +105,26 @@ def getother():
     cursor.execute('select * from object, type_object where type_object.name != "Участок" and type_object.name != "Квартира" and type_object.name != "Гараж" and type_object.name != "Дом" and type_object.id = object.type ')
     return cursor.fetchall()
 
-def getbyfiltr(name, desc, employee, type, price):
+def getbyfiltr(text, employee, type, min_price, max_price):
     conditions = []
     params = []
 
-    if name:
-        conditions.append("name LIKE ?")
-        params.append(f'%{name}%')
-    if desc:
-        conditions.append("description LIKE ?")
-        params.append(f'%{desc}%')
+    if text:
+        conditions.append("(name LIKE ? OR description LIKE ?)")
+        params.append(f'%{text}%')
+        params.append(f'%{text}%')
     if employee:
         conditions.append("employ = ?")
         params.append(employee)
     if type:
         conditions.append("type = ?")
         params.append(type)
-    if price:
+    if min_price:
         conditions.append("price >= ?")
-        params.append(price)
+        params.append(min_price)
+    if max_price:
+        conditions.append("price <= ?")
+        params.append(max_price)
 
     query = "SELECT * FROM object"
     if conditions:
@@ -141,7 +142,8 @@ def userbylogin(username):
 
 def userbyregister(login, password, role):
     password = generate_password_hash(password)
-    cursor.execute('insert into user values (NULL, ?, ?, ?)',(login, role, password))
+    avatar = 'static/avatarus/жиробасарс.jpg'
+    cursor.execute('insert into user values (NULL, ?, ?, ?, ?)',(login, role, password, avatar))
     connect.commit()
 
 def changepasswordnosti(login, password):
