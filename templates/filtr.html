@@ -273,16 +273,13 @@
                     </div>
                 </div>
                 
-                <!-- Сотрудник -->
+                <!-- купить/арендовать -->
                 <div class="form-group">
-                    <label for="employe"><i class="fas fa-user-tie"></i> Ответственный сотрудник</label>
-                    <select name="employe" id="employe" class="form-control">
-                        <option value="">Все сотрудники</option>
-                        {% if employees %}
-                            {% for employe in employees %}
-                                <option value="{{ employe[0] }}">{{ employe[1] }}</option>
-                            {% endfor %}
-                        {% endif %}
+                    <label for="buent_object"><i class="fas fa-user-tie"></i> Тип обьявления</label>
+                    <select name="buent_object" id="buent_object" class="form-control">
+                        <option value="1">посуточно</option>
+                        <option value="2">длительно</option>
+                        <option value="3">купить</option>
                     </select>
                 </div>
                 

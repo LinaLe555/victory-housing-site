@@ -105,7 +105,7 @@ def getother():
     cursor.execute('select * from object, type_object where type_object.name != "Участок" and type_object.name != "Квартира" and type_object.name != "Гараж" and type_object.name != "Дом" and type_object.id = object.type ')
     return cursor.fetchall()
 
-def getbyfiltr(text, employee, type, min_price, max_price):
+def getbyfiltr(text, employee, duration, type, min_price, max_price):
     conditions = []
     params = []
 
@@ -119,6 +119,9 @@ def getbyfiltr(text, employee, type, min_price, max_price):
     if type:
         conditions.append("type = ?")
         params.append(type)
+    if duration:
+        conditions.append("duration = ?")
+        params.append(duration)
     if min_price:
         conditions.append("price >= ?")
         params.append(min_price)

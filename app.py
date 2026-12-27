@@ -133,6 +133,7 @@ def filtr():
 def getfiltr():
     text = request.form.get('text', '').strip()
     employee = request.form.get('employe', '').strip()
+    buent_object = request.form.get('buent_object', '').strip()
     type_object = request.form.get('type', '').strip()
     min_price = request.form.get('min_price', '').strip()
     max_price = request.form.get('max_price', '').strip()
@@ -141,9 +142,10 @@ def getfiltr():
     objects = getbyfiltr(
         text if text else None,
         int(employee) if employee and employee.isdigit() else None,
+        int(buent_object) if buent_object and buent_object.isdigit() else None,
         int(type_object) if type_object and type_object.isdigit() else None,
-        float(min_price) if min_price else None,
-        float(max_price) if max_price else None
+        float(min_price) if min_price and min_price.isdigit() else None,
+        float(max_price) if max_price and max_price.isdigit() else None
     )
 
     return render_template('objectsbyfiltr.html', objects=objects)
